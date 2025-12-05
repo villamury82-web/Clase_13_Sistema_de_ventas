@@ -16,8 +16,12 @@ def analiza_ventas(ventas):
         print(f"El producto más vendido es: {producto_mas_vendido}")
         
         #producto con mayores ingresos
+        producto_top = df("subtotal").max()
+        fila_venta_max = df.loc["subtotal"].idxmax()
         producto_mayor_ingreso = df.groupby('Producto')["Subtotal"].sum().idxmax()
         print(f"El producto con mayores ingresos es: {producto_mayor_ingreso}")
+        cliente_top = df.groupby('Cliente')["Subtotal"].sum().idxmax()
+        print(f"El cliente que más ha comprado es: {cliente_top}")
         
         
         
